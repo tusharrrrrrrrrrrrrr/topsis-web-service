@@ -1,10 +1,10 @@
 import smtplib
 from email.message import EmailMessage
-
+import streamlit as st
 
 def send_email(receiver_email, file_path):
-    EMAIL_ADDRESS = "tgarg3_be23@thapar.edu"
-    EMAIL_PASSWORD = "your_app_password"
+    EMAIL_ADDRESS = st.secrets["EMAIL_ADDRESS"]
+    EMAIL_PASSWORD = st.secrets["EMAIL_PASSWORD"]
 
     msg = EmailMessage()
     msg["Subject"] = "TOPSIS Result"
